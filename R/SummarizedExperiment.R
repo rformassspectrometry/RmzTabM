@@ -136,7 +136,7 @@
 #'     `SummarizedExperiment`'s `colData()` containing information on the MS
 #'     runs (with names being the name of the mzTab-M field and values the
 #'     respective column name in `colData()`). Required fields/parameters are
-#'     `location` and `scan_polarity`. The [msRunCols()] function can be used
+#'     `location`. The [msRunCols()] function can be used
 #'     to define this parameter. See also [mtdMsRun()] and
 #'     [mtdFromSampleData()] for more information.
 #'

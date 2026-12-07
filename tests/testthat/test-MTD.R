@@ -81,7 +81,6 @@ test_that(".ms_scan_polarity works", {
 
 test_that("mtdMsRun works", {
     expect_error(mtdMsRun(), "'location' is required")
-    expect_error(mtdMsRun(location = "null", "'scan_polarity' is required"))
     expect_error(mtdMsRun(location = c("null", "other"),
                             scan_polarity = c("positive", "negative"),
                             format = "a"), "have to be defined")
@@ -1472,11 +1471,6 @@ test_that("mtdFromSampleData and mtdToSampleData works", {
     expect_error(mtdFromSampleData(sd), "location = <column")
     expect_error(mtdFromSampleData(sd, msRunCols. = c(location = "aaa")),
                  "location = <column")
-    expect_error(mtdFromSampleData(sd, msRunCols. = c(location = "fname")),
-                 "scan_polarity = <column")
-    expect_error(mtdFromSampleData(sd, msRunCols. = c(location = "fname",
-                                                      scan_polarity = "z")),
-                 "scan_polarity = <column")
     expect_error(mtdFromSampleData(
         sd, msRunCols. = c(location = "fname", scan_polarity = "polarity")),
                  "assay = <column")

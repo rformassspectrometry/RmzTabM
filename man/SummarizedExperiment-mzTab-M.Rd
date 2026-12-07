@@ -65,7 +65,7 @@ and values the respective column name in \code{colData()}). The
 \code{SummarizedExperiment}'s \code{colData()} containing information on the MS
 runs (with names being the name of the mzTab-M field and values the
 respective column name in \code{colData()}). Required fields/parameters are
-\code{location} and \code{scan_polarity}. The \code{\link[=msRunCols]{msRunCols()}} function can be used
+\code{location}. The \code{\link[=msRunCols]{msRunCols()}} function can be used
 to define this parameter. See also \code{\link[=mtdMsRun]{mtdMsRun()}} and
 \code{\link[=mtdFromSampleData]{mtdFromSampleData()}} for more information.}
 

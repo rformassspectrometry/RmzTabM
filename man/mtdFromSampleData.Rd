@@ -66,7 +66,7 @@ parameter. See examples below and \code{\link[=mtdSample]{mtdSample()}} for more
 \item{msRunCols.}{named \code{character} vector defining the columns in \code{x}
 containing information on the MS runs (with names being the name of the
 mzTab-M field and values the respective column name in \code{x}). Required
-fields/parameters are \code{location} and \code{scan_polarity}. The \code{msRunCols()}
+fields/parameters are \code{location}. The \code{msRunCols()}
 function can be used to define this parameter. See examples below and
 \code{\link[=mtdMsRun]{mtdMsRun()}} for more information.}
 
@@ -220,7 +220,7 @@ represent on MS run (i.e., acquisition of a sample) of an experimen with
 columns containing information on the individual MS run and the sample(s).
 
 The columns providing information on the MS run can be specified with
-parameter \code{msRunCols}. Mandatory columns are \emph{location} and \emph{scan_polarity}.
+parameter \code{msRunCols}. Mandatory columns are \emph{location}.
 
 The columns providing information on the individual \emph{assays} can be defined
 with parameter \code{assayCols}. In most cases one assay represents one MS run.
@@ -270,9 +270,9 @@ Information on the time points can be provided as study variables using the
 in \code{x} containinig information for the individual parameters. To change
 the default for the column containing the MS data file names (default
 \code{location = "location"}) to a column called e.g. \code{"mzml_file"}:
-\code{msRunCols(location = "mzml_file")}. Parameters \code{location} and
-\code{scan_polarity} have to be set to match the column names in \code{x} with the
-respective information. See examples for more information.
+\code{msRunCols(location = "mzml_file")}. Parameters \code{location} have to be set
+to match the column names in \code{x} with the respective information. See
+examples for more information.
 \item \code{assayCols()}: function to define columns containing information on assays.
 Parameter \code{assay} has to be adapted. Through \code{...} it is also possible
 to define additional columns with optional information on each assay.
