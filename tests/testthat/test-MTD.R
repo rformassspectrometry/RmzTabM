@@ -290,13 +290,13 @@ test_that("mtdSample works", {
     expect_equal(res[, 1L], c("sample[1]", "sample[1]-species[1]",
                               "sample[2]", "sample[2]-species[1]",
                               "sample[3]", "sample[3]-species[1]"))
-    expect_equal(res[, 2L], c("a", "b", "b", "b", "c", "b"))
+    expect_equal(res[, 2L], c("a", "[,,b,]", "b", "[,,b,]", "c", "[,,b,]"))
     res <- mtdSample(sample = c("a", "b", "c"),
                       species = list(c("A", "B"), NULL, 3))
     expect_equal(res[, 1L], c("sample[1]", "sample[1]-species[1]",
                               "sample[1]-species[2]", "sample[2]",
                               "sample[3]", "sample[3]-species[1]"))
-    expect_equal(res[, 2L], c("a", "A", "B", "b", "c", "3"))
+    expect_equal(res[, 2L], c("a", "[,,A,]", "[,,B,]", "b", "c", "[,,3,]"))
     ## tissue
     res <- mtdSample(sample = c("a", "b", "c"), tissue = "A")
     expect_equal(res[, 1L], c("sample[1]", "sample[1]-tissue[1]",
@@ -308,7 +308,8 @@ test_that("mtdSample works", {
                               "sample[2]", "sample[3]",
                               "sample[3]-tissue[1]", "sample[3]-tissue[2]",
                               "sample[3]-tissue[3]"))
-    expect_equal(res[, 2L], c("a", "B", "b", "c", "3", "4", "5"))
+    expect_equal(res[, 2L], c("a", "[,,B,]", "b", "c",
+                                "[,,3,]", "[,,4,]", "[,,5,]"))
     ## cell_type
     res <- mtdSample(sample = c("a", "b", "c"), cell_type = "A")
     expect_equal(res[, 1L], c("sample[1]", "sample[1]-cell_type[1]",
@@ -318,9 +319,11 @@ test_that("mtdSample works", {
                       cell_type = list(c("B"), NULL, 3:5))
     expect_equal(res[, 1L], c("sample[1]", "sample[1]-cell_type[1]",
                               "sample[2]", "sample[3]",
-                              "sample[3]-cell_type[1]", "sample[3]-cell_type[2]",
+                              "sample[3]-cell_type[1]",
+                              "sample[3]-cell_type[2]",
                               "sample[3]-cell_type[3]"))
-    expect_equal(res[, 2L], c("a", "B", "b", "c", "3", "4", "5"))
+    expect_equal(res[, 2L], c("a", "[,,B,]", "b", "c",
+                                "[,,3,]", "[,,4,]", "[,,5,]"))
 
     ## disease
     res <- mtdSample(sample = c("a", "b", "c"), disease = "A")
@@ -333,7 +336,8 @@ test_that("mtdSample works", {
                               "sample[2]", "sample[3]",
                               "sample[3]-disease[1]", "sample[3]-disease[2]",
                               "sample[3]-disease[3]"))
-    expect_equal(res[, 2L], c("a", "B", "b", "c", "3", "4", "5"))
+    expect_equal(res[, 2L], c("a", "[,,B,]", "b", "c",
+                                "[,,3,]", "[,,4,]", "[,,5,]"))
 
     ## description
     expect_error(mtdSample(sample = c("a", "b", "c"), description = "A"),
@@ -1397,7 +1401,7 @@ test_that("mtdFromSampleData and mtdToSampleData works", {
     expect_equal(sd$fname, sd_rec$assay)
     expect_equal(.ms_scan_polarity(sd$polarity), sd_rec$scan_polarity.1.)
     expect_equal(sd$sid, sd_rec$sample)
-    expect_equal(sd$species, sd_rec$species.1.)
+    expect_equal(unlist(as.CvParameter(sd$species)), sd_rec$species.1.)
 
     ## mtdFromSampleData: unique samples
     m <- mtdFromSampleData(sd, sampleCols = c(sample = "sname"),
@@ -1441,7 +1445,7 @@ test_that("mtdFromSampleData and mtdToSampleData works", {
     expect_equal(sd$fname, sd_rec$assay)
     expect_equal(.ms_scan_polarity(sd$polarity), sd_rec$scan_polarity.1.)
     expect_equal(sd$sname, sd_rec$sample)
-    expect_equal(sd$species, sd_rec$species.1.)
+    expect_equal(unlist(as.CvParameter(sd$species)), sd_rec$species.1.)
     build_custom_col <- .mtd_custom_fields(time = sd$time,
                                             expected_length = 5)[, 2]
     expect_equal(build_custom_col, sd_rec$custom.1.)
@@ -1463,7 +1467,7 @@ test_that("mtdFromSampleData and mtdToSampleData works", {
     expect_equal(sd$fname, sd_rec$assay)
     expect_equal(.ms_scan_polarity(sd$polarity), sd_rec$scan_polarity.1.)
     expect_equal(sd$sname, sd_rec$sample)
-    expect_equal(sd$species, sd_rec$species.1.)
+    expect_equal(unlist(as.CvParameter(sd$species)), sd_rec$species.1.)
     expect_equal(as.character(sd$time), as.character(sd_rec$time))
     expect_equal(sd$sex, sd_rec$sex)
 

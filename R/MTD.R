@@ -626,24 +626,32 @@ mtdSample <- function(..., sample = character(), species = list(),
     if (length(species)) {
         if (length(species) != l)
             species <- rep(species[1], l)
+        if (any(i <- !isCvParameter(species)))
+            species[i] <- as.CvParameter(species[i])
         if (!is.list(species)) species <- as.list(species)
         res <- rbind(res, .mtd_multi_fields(species, "sample", "species"))
     }
     if (length(tissue)) {
         if (length(tissue) != l)
             tissue <- rep(tissue[1], l)
+        if (any(i <- !isCvParameter(tissue)))
+            tissue[i] <- as.CvParameter(tissue[i])
         if (!is.list(tissue)) tissue <- as.list(tissue)
         res <- rbind(res, .mtd_multi_fields(tissue, "sample", "tissue"))
     }
     if (length(cell_type)) {
         if (length(cell_type) != l)
             cell_type <- rep(cell_type[1], l)
+        if (any(i <- !isCvParameter(cell_type)))
+            cell_type[i] <- as.CvParameter(cell_type[i])
         if (!is.list(cell_type)) cell_type <- as.list(cell_type)
         res <- rbind(res, .mtd_multi_fields(cell_type, "sample", "cell_type"))
     }
     if (length(disease)) {
         if (length(disease) != l)
             disease <- rep(disease[1], l)
+        if (any(i <- !isCvParameter(disease)))
+            disease[i] <- as.CvParameter(disease[i])
         if (!is.list(disease)) disease <- as.list(disease)
         res <- rbind(res, .mtd_multi_fields(disease, "sample", "disease"))
     }
@@ -660,6 +668,7 @@ mtdSample <- function(..., sample = character(), species = list(),
     res <- rbind(res, .mtd_custom_fields(..., expected_length = l))
     res[order(res[, 3L]), c(1,2), drop = FALSE]
 }
+
 
 #' @title mzTab-M *ms_run* metadata fields
 #'

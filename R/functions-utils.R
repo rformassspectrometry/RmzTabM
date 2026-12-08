@@ -117,6 +117,31 @@ isCvParameter <- function(x) {
           x, perl = TRUE)
 }
 
+#' Convert values to CV parameter
+#'
+#' Wraps each element of `x` in the `"[,,value,]"` format. `NULL` elements
+#' are returned unchanged.
+#'
+#' @param x A list or vector. Each element is converted individually.
+#'
+#' @return A list the same length as `x`, where each non-`NULL` element is a
+#'   character string of the form `"[,,value,]"`.
+#'
+#' @author Gabriele Tomè
+#'
+#' @examples
+#'
+#' as.CvParameter(list(c("A", "B"), NULL, "C"))
+#'
+#' @export
+as.CvParameter <- function(x) {
+    lapply(x, function(value){
+        if (is.null(value))
+            value
+        else
+            paste0("[,,", value, ",]")})
+}
+
 #' @title Internal helper to format an abundance matrix
 #'
 #' @description
