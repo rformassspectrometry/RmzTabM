@@ -57,6 +57,7 @@ importFrom(BiocFileCache,
   bfcremove,
   bfcrpath
 )
+importFrom(MsExperiment,sampleData)
 importFrom(SummarizedExperiment,
   SummarizedExperiment,
   assay,
@@ -84,3 +85,5 @@ importFrom(utils,
 )
 importMethodsFrom(SummarizedExperiment,colData)
 importMethodsFrom(SummarizedExperiment,rowData)
+importMethodsFrom(xcms,featureDefinitions)
+importMethodsFrom(xcms,featureValues)

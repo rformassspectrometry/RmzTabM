@@ -1,6 +1,6 @@
 Package: RmzTabM
 Title: R API for the mzTab-M Reference Implementation
-Version: 0.99.4
+Version: 1.1.1
 Authors@R: c(
     person(given = "Nils",
            family = "Hoffmann",
@@ -51,11 +51,13 @@ Imports:
     utils,
     BiocFileCache,
     cli,
+    xcms,
+    MsExperiment,
     jsonlite
 Suggests:
     testthat,
+    faahKO,
     alabaster.se,
-    xcms,
     MsBackendMetaboLights,
     pkgdown,
     BiocStyle,
