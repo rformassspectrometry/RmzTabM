@@ -1,3 +1,7 @@
+# RmzTabM version 1.1.1
+
+- Change requirement from R 4.6 to 4.5.
+
 # RmzTabM version 0.99
 
 ## Changes in version 0.99.4
