@@ -720,11 +720,11 @@ test_that("mtdStudyVariables works", {
     x <- data.frame(a = c("a", "b", NA, "d"), time = c(NA, 0, 6, NA))
     res <- mtdStudyVariables(x, groups = c("a", "time"))
     expect_equal(unname(getMtdField(res, "study_variable\\[3\\]$")),
-                 NA_character_)
+                 "null")
     expect_equal(unname(getMtdField(res, "study_variable\\[3\\]-assay_refs")),
                  "assay[3]")
     expect_equal(unname(getMtdField(res, "study_variable\\[5\\]$")),
-                 NA_character_)
+                 "null")
     expect_equal(unname(getMtdField(res, "study_variable\\[5\\]-assay_refs")),
                  "assay[1]|assay[4]")
 })
@@ -1468,8 +1468,9 @@ test_that("mtdFromSampleData and mtdToSampleData works", {
     expect_equal(.ms_scan_polarity(sd$polarity), sd_rec$scan_polarity.1.)
     expect_equal(sd$sname, sd_rec$sample)
     expect_equal(unlist(as.CvParameter(sd$species)), sd_rec$species.1.)
-    expect_equal(as.character(sd$time), as.character(sd_rec$time))
-    expect_equal(sd$sex, sd_rec$sex)
+    expect_equal(as.character(unlist(.NAtonull(sd$time))),
+                 as.character(sd_rec$time))
+    expect_equal(unlist(.NAtonull(sd$sex)), sd_rec$sex)
 
     ## mtdFromSampleData: ERRORS
     expect_error(mtdFromSampleData(sd), "location = <column")

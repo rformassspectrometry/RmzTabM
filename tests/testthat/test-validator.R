@@ -125,6 +125,7 @@ test_that("parse_validation_output works", {
 test_that("mzTabMValidator works", {
     expect_error(mzTabMValidator("non_existing_file.mzTab"),
                  "The file does not exist")
+    expect_error(mzTabMValidator(c("a.mzTab", "b.mzTab")), "single file path")
 
     mztab_file <- system.file("mztabm/in",
                                 "LDA_v2.11.1_MTBLS396_short_error.mzTab",
@@ -142,6 +143,15 @@ test_that("mzTabMValidator works", {
     with_mocked_bindings(system2 = function(...) warn_output, .package = "base",
         expect_warning(mzTabMValidator(mztab_file), "1 warning"))
 
+    ## Validator not completing
+    crashed_output <- c(
+        "10:00:00.000 [main] INFO  o.l.mztab2.cli.MZTabCommandLine -- Running jmztabm-cli",
+        "Exception in thread \"main\" java.lang.NullPointerException"
+    )
+    with_mocked_bindings(system2 = function(...) crashed_output,
+                         .package = "base",
+        expect_error(mzTabMValidator(mztab_file), "did not complete"))
+
     mztab_file <- system.file("mztabm/in","LDA_v2.11.1_MTBLS396_short.mzTab",
                                 package = "RmzTabM")
     expect_equal(mzTabMValidator(mztab_file),
@@ -152,6 +162,15 @@ test_that("mzTabMValidator works", {
                                           line_no = integer(),
                                           text = character())
                 ))
+
+    ## Path with '~' is expanded
+    home_file <- tempfile("RmzTabM_test_", tmpdir = path.expand("~"),
+                          fileext = ".mzTab")
+    file.copy(mztab_file, home_file)
+    on.exit(unlink(home_file), add = TRUE)
+    res <- mzTabMValidator(paste0("~/", basename(home_file)))
+    expect_true(res$finished)
+    expect_equal(res$total_messages, 0L)
 })
 
 test_that("mzTabMValidator_download works", {
