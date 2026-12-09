@@ -1,3 +1,9 @@
+# RmzTabM version 1.0
+
+## Changes in version 1.0.1
+
+- Revert dependency to R version 3.5 for backward compatibility.
+
 # RmzTabM version 0.99
 
 ## Changes in version 0.99.4
