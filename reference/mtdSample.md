@@ -123,12 +123,12 @@ mtdSample(
 #> [3,] "sample[1]-species[2]"
 #> [4,] "sample[2]"           
 #> [5,] "sample[2]-species[1]"
-#>                                                           
-#> [1,] "ind_1"                                              
-#> [2,] "[NCBITaxon, NCBITaxon:9606, Homo sapiens, ]"        
-#> [3,] "[NCBITaxon, NCBITaxon:39767, Human rhinovirus 11, ]"
-#> [4,] "ind_2"                                              
-#> [5,] "[NCBITaxon, NCBITaxon:9606, Homo sapiens, ]"        
+#>                                                                
+#> [1,] "ind_1"                                                   
+#> [2,] "[,,[NCBITaxon, NCBITaxon:9606, Homo sapiens, ],]"        
+#> [3,] "[,,[NCBITaxon, NCBITaxon:39767, Human rhinovirus 11, ],]"
+#> [4,] "ind_2"                                                   
+#> [5,] "[NCBITaxon, NCBITaxon:9606, Homo sapiens, ]"             
 
 ## Add full information including tissue, cell type and disease
 mtdSample(
@@ -154,18 +154,18 @@ mtdSample(
 #>  [9,] "sample[2]-species[1]"  
 #> [10,] "sample[2]-tissue[1]"   
 #> [11,] "sample[2]-cell_type[1]"
-#>                                                            
-#>  [1,] "ind_1"                                              
-#>  [2,] "[NCBITaxon, NCBITaxon:9606, Homo sapiens, ]"        
-#>  [3,] "[NCBITaxon, NCBITaxon:39767, Human rhinovirus 11, ]"
-#>  [4,] "[BTO, BTO:0000759, liver, ]"                        
-#>  [5,] "[CL, CL:0000182, hepatocyte, ]"                     
-#>  [6,] "[DOID, DOID:684, hepatocellular carcinoma, ]"       
-#>  [7,] "[DOID, DOID:9451, alcoholic fatty liver, ]"         
-#>  [8,] "ind_2"                                              
-#>  [9,] "[NCBITaxon, NCBITaxon:9606, Homo sapiens, ]"        
-#> [10,] "[BTO, BTO:0000759, liver, ]"                        
-#> [11,] "[CL, CL:0000182, hepatocyte, ]"                     
+#>                                                                 
+#>  [1,] "ind_1"                                                   
+#>  [2,] "[,,[NCBITaxon, NCBITaxon:9606, Homo sapiens, ],]"        
+#>  [3,] "[,,[NCBITaxon, NCBITaxon:39767, Human rhinovirus 11, ],]"
+#>  [4,] "[BTO, BTO:0000759, liver, ]"                             
+#>  [5,] "[CL, CL:0000182, hepatocyte, ]"                          
+#>  [6,] "[,,[DOID, DOID:684, hepatocellular carcinoma, ],]"       
+#>  [7,] "[,,[DOID, DOID:9451, alcoholic fatty liver, ],]"         
+#>  [8,] "ind_2"                                                   
+#>  [9,] "[NCBITaxon, NCBITaxon:9606, Homo sapiens, ]"             
+#> [10,] "[BTO, BTO:0000759, liver, ]"                             
+#> [11,] "[CL, CL:0000182, hepatocyte, ]"                          
 
 ## Add also additional custom variables
 mtdSample(sample = c("A", "B"),

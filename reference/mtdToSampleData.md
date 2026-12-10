@@ -96,17 +96,17 @@ sdata2
 #> 5.mzML [MS, MS:1000130, positive scan, ]     s3
 #> 6.mzML [MS, MS:1000130, positive scan, ]     s4
 #>                                         species.1. injection_index phenotype
-#> 1.mzML [NCBITaxon, NCBITaxon:9606, Homo sapiens, ]               1      <NA>
+#> 1.mzML [NCBITaxon, NCBITaxon:9606, Homo sapiens, ]               1      null
 #> 2.mzML [NCBITaxon, NCBITaxon:9606, Homo sapiens, ]               2       CVD
 #> 3.mzML [NCBITaxon, NCBITaxon:9606, Homo sapiens, ]               3       CTR
-#> 4.mzML [NCBITaxon, NCBITaxon:9606, Homo sapiens, ]               4      <NA>
+#> 4.mzML [NCBITaxon, NCBITaxon:9606, Homo sapiens, ]               4      null
 #> 5.mzML [NCBITaxon, NCBITaxon:9606, Homo sapiens, ]               5       CTR
 #> 6.mzML [NCBITaxon, NCBITaxon:9606, Homo sapiens, ]               6       CVD
 #>         age
-#> 1.mzML <NA>
+#> 1.mzML null
 #> 2.mzML   35
 #> 3.mzML   32
-#> 4.mzML <NA>
+#> 4.mzML null
 #> 5.mzML   43
 #> 6.mzML   32
 ```

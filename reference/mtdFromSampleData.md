@@ -8,8 +8,7 @@ with columns containing information on the individual MS run and the
 sample(s).
 
 The columns providing information on the MS run can be specified with
-parameter `msRunCols`. Mandatory columns are *location* and
-*scan_polarity*.
+parameter `msRunCols`. Mandatory columns are *location*.
 
 The columns providing information on the individual *assays* can be
 defined with parameter `assayCols`. In most cases one assay represents
@@ -117,9 +116,8 @@ assayCols(
   named `character` vector defining the columns in `x` containing
   information on the MS runs (with names being the name of the mzTab-M
   field and values the respective column name in `x`). Required
-  fields/parameters are `location` and `scan_polarity`. The
-  `msRunCols()` function can be used to define this parameter. See
-  examples below and
+  fields/parameters are `location`. The `msRunCols()` function can be
+  used to define this parameter. See examples below and
   [`mtdMsRun()`](https://rformassspectrometry.github.io/RmzTabM/reference/mtdMsRun.md)
   for more information.
 
@@ -337,9 +335,8 @@ variables using the `groups` parameter.
   To change the default for the column containing the MS data file names
   (default `location = "location"`) to a column called e.g.
   `"mzml_file"`: `msRunCols(location = "mzml_file")`. Parameters
-  `location` and `scan_polarity` have to be set to match the column
-  names in `x` with the respective information. See examples for more
-  information.
+  `location` have to be set to match the column names in `x` with the
+  respective information. See examples for more information.
 
 - `assayCols()`: function to define columns containing information on
   assays. Parameter `assay` has to be adapted. Through `...` it is also

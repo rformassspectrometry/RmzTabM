@@ -76,25 +76,20 @@ Gabriele Tomè
 ``` r
 
 ## Basic usage
-result <- readMzTabM(system.file("example_mztabm","MTBLS8735_mtd_smf.mzTab",
-                                   package = "RmzTabM"))
-#> Validation finished successfully: 2 message(s) found, including:
-#>  - Info(s): 2
+result <- readMzTabM(system.file("mztabm", "in",
+                                 "LDA_v2.11.1_MTBLS396_short.mzTab",
+                                 package = "RmzTabM"))
+#> Validation finished successfully: 0 message(s) found, including:
+#>  - Info(s): 0
 #>  - Warning(s): 0
 #>  - Error(s): 0
-#> 
-#> Validation messages:
-#>   level code line_no
-#> 1  Info 2057      -1
-#> 2  Info 2057      -1
-#>                                                                                                                                           text
-#> 1 "small_molecule-quantification_unit" is present but the profile "M+F" has no "small molecule summary (SML)" section that would require it.\r
-#> 2                          "database" is present but the profile "M+F" has no "small molecule evidence (SME)" section that would require it.\r
 result
 #> Object of class MzTabM
 #> mzTab-M version 2.1.0-M
-#>  MTD section with 203 rows.
-#>  SMF section with 9068 rows and 22 columns.
+#>  MTD section with 225 rows.
+#>  SML section with 1 rows and 37 columns.
+#>  SMF section with 1 rows and 26 columns.
+#>  SME section with 1 rows and 21 columns.
 
 ## Read without validation
 result <- readMzTabM(system.file("example_mztabm","MTBLS8735_mtd_smf.mzTab",

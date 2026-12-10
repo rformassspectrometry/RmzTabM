@@ -41,6 +41,9 @@
 
   Create a mzTab-M file from a `SummarizedExperiment` object
 
+- [`as.CvParameter()`](https://rformassspectrometry.github.io/RmzTabM/reference/as.CvParameter.md)
+  : Convert values to CV parameter
+
 - [`mtdAssay()`](https://rformassspectrometry.github.io/RmzTabM/reference/mtdAssay.md)
   :
 
