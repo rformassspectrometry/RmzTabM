@@ -1,6 +1,6 @@
 Package: RmzTabM
 Title: R API for the mzTab-M Reference Implementation
-Version: 1.1.1
+Version: 1.1.2
 Authors@R: c(
     person(given = "Nils",
            family = "Hoffmann",
