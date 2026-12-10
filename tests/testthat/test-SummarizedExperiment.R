@@ -98,7 +98,7 @@ test_that("makeSummarizedExperimentFromMzTabM works", {
     build_custom_col <- .mtd_custom_fields(sample_type = colData$sample_type,
                                             expected_length = 10)[, 2]
     expect_equal(build_custom_col, colData_rec$custom.1.)
-    expect_equal(as.character(colData$age), colData_rec$age)
+    expect_equal(as.character(unlist(.NAtonull(colData$age))), colData_rec$age)
     expect_equal(colData$phenotype, colData_rec$phenotype)
     expect_equal(colData$blood_sample_type, colData_rec$blood_sample_type)
     expect_all_equal(colData_rec$instrument,

@@ -119,7 +119,7 @@ MTD	study_variable_group[3]-description	Sample matrix column blood_sample_type
 MTD	study_variable_group[3]-type	[STATO, STATO:0000252, categorical variable, ]
 MTD	study_variable_group[3]-datatype	xsd:string
 MTD	study_variable_group[3]-study_variable_refs	study_variable[10]|study_variable[11]
-MTD	study_variable[1]	NA
+MTD	study_variable[1]	null
 MTD	study_variable[1]-assay_refs	assay[1]|assay[4]|assay[7]|assay[10]
 MTD	study_variable[1]-average_function	[MS, MS:1002962, mean, ]
 MTD	study_variable[1]-variation_function	[MS, MS:1002963, variation coefficient, ]

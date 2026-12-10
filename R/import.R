@@ -52,8 +52,9 @@
 #' @examples
 #'
 #' ## Basic usage
-#' result <- readMzTabM(system.file("example_mztabm","MTBLS8735_mtd_smf.mzTab",
-#'                                    package = "RmzTabM"))
+#' result <- readMzTabM(system.file("mztabm", "in",
+#'                                  "LDA_v2.11.1_MTBLS396_short.mzTab",
+#'                                  package = "RmzTabM"))
 #' result
 #'
 #' ## Read without validation

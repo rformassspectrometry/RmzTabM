@@ -1,5 +1,9 @@
 # RmzTabM version 1.0
 
+## Changes in version 1.0.2
+
+- Update/fix to the updated mzTab-M 2.1 standard.
+
 ## Changes in version 1.0.1
 
 - Revert dependency to R version 3.5 for backward compatibility.
