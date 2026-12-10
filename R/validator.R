@@ -29,17 +29,26 @@
 #'
 #' @export
 mzTabMValidator <- function(mztab_file = character()) {
-    if (!file.exists(mztab_file))
-        stop("The file does not exist.")
+    if (length(mztab_file) != 1L)
+        stop("'mztab_file' has to be a single file path.")
+    if (!is.character(mztab_file) || !file.exists(mztab_file))
+        stop("The file does not exist: ", mztab_file)
+
+    mztab_file <- normalizePath(mztab_file, winslash = "/", mustWork = TRUE)
 
     ## Get path validator if not already cached
     validator_path <- mzTabMValidator_download()
 
     ## Capture stdout/stderr of the execution.
     raw_output <- system2(command = validator_path,
-                          args = c("-c", mztab_file),
+                          args = c("-c", shQuote(mztab_file)),
                           stdout = TRUE, stderr = TRUE)
     result <- parse_validation_output(raw_output)
+
+    ## Never report success if the validator did not actually run through.
+    if (!result$finished)
+        stop("The mzTab-M validator did not complete. Validator output:\n",
+             raw_output)
 
     if (result$n_errors)
         stop("mzTab validation failed: ", result$n_errors, " error(s) found.\n",
@@ -50,7 +59,7 @@ mzTabMValidator <- function(mztab_file = character()) {
         warning("mzTab validation: ", result$n_warnings, " warning(s) found.")
 
     message("Validation finished successfully: ", result$total_messages,
-                 " message(s) found, including:")
+            " message(s) found, including:")
     message("\t- Info(s): ", result$n_info)
     message("\t- Warning(s): ", result$n_warnings)
     message("\t- Error(s): ", result$n_errors)

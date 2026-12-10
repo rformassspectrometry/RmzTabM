@@ -626,24 +626,32 @@ mtdSample <- function(..., sample = character(), species = list(),
     if (length(species)) {
         if (length(species) != l)
             species <- rep(species[1], l)
+        if (any(i <- !isCvParameter(species)))
+            species[i] <- as.CvParameter(species[i])
         if (!is.list(species)) species <- as.list(species)
         res <- rbind(res, .mtd_multi_fields(species, "sample", "species"))
     }
     if (length(tissue)) {
         if (length(tissue) != l)
             tissue <- rep(tissue[1], l)
+        if (any(i <- !isCvParameter(tissue)))
+            tissue[i] <- as.CvParameter(tissue[i])
         if (!is.list(tissue)) tissue <- as.list(tissue)
         res <- rbind(res, .mtd_multi_fields(tissue, "sample", "tissue"))
     }
     if (length(cell_type)) {
         if (length(cell_type) != l)
             cell_type <- rep(cell_type[1], l)
+        if (any(i <- !isCvParameter(cell_type)))
+            cell_type[i] <- as.CvParameter(cell_type[i])
         if (!is.list(cell_type)) cell_type <- as.list(cell_type)
         res <- rbind(res, .mtd_multi_fields(cell_type, "sample", "cell_type"))
     }
     if (length(disease)) {
         if (length(disease) != l)
             disease <- rep(disease[1], l)
+        if (any(i <- !isCvParameter(disease)))
+            disease[i] <- as.CvParameter(disease[i])
         if (!is.list(disease)) disease <- as.list(disease)
         res <- rbind(res, .mtd_multi_fields(disease, "sample", "disease"))
     }
@@ -660,6 +668,7 @@ mtdSample <- function(..., sample = character(), species = list(),
     res <- rbind(res, .mtd_custom_fields(..., expected_length = l))
     res[order(res[, 3L]), c(1,2), drop = FALSE]
 }
+
 
 #' @title mzTab-M *ms_run* metadata fields
 #'
@@ -756,8 +765,6 @@ mtdMsRun <- function(location = character(),
     if (!l)
         stop("ms_run: parameter 'location' is required, even if it is \"null\"",
              call. = FALSE)
-    if (!length(scan_polarity))
-        stop("ms_run: parameter 'scan_polarity' is required", call. = FALSE)
     if ((length(format) | length(id_format)) &
         (length(format) != length(id_format)))
         stop("ms_run: either both 'format' and 'id_format' have to be ",
@@ -800,9 +807,11 @@ mtdMsRun <- function(location = character(),
     })
     frag_mod <- do.call(rbind, frag_mod)
     if (length(frag_mod)) res <- rbind(res, frag_mod)
-    if (length(scan_polarity) != l) scan_polarity <- rep(scan_polarity[1L], l)
-    res <- rbind(res, .ms_run_format(s, "scan_polarity[1]",
+    if (l2 <- length(scan_polarity)) {
+        if (l2 != l) scan_polarity <- rep(scan_polarity[1L], l)
+        res <- rbind(res, .ms_run_format(s, "scan_polarity[1]",
                                      .ms_scan_polarity(scan_polarity)))
+    }
     if (length(hash)) res <- rbind(res, .ms_run_format(s, "hash", hash))
     if (length(hash_method))
         res <- rbind(res, .ms_run_format(s, "hash_method", hash_method))
@@ -1156,7 +1165,7 @@ mtdStudyVariables <- function(x, groups = character(),
                      paste0("study_variable[", i, "]-average_function"),
                      paste0("study_variable[", i, "]-variation_function"),
                      paste0("study_variable[", i, "]-description"),
-                     current_svar,
+                     if(is.na(current_svar)) "null" else current_svar,
                      paste0("assay[", which(x[, current_grp] %in% current_svar),
                             "]", collapse = "|"),
                      average_function[i],
@@ -1243,7 +1252,7 @@ mtdSort <- function(x) {
 #' columns containing information on the individual MS run and the sample(s).
 #'
 #' The columns providing information on the MS run can be specified with
-#' parameter `msRunCols`. Mandatory columns are *location* and *scan_polarity*.
+#' parameter `msRunCols`. Mandatory columns are *location*.
 #'
 #' The columns providing information on the individual *assays* can be defined
 #' with parameter `assayCols`. In most cases one assay represents one MS run.
@@ -1284,9 +1293,9 @@ mtdSort <- function(x) {
 #'   in `x` containinig information for the individual parameters. To change
 #'   the default for the column containing the MS data file names (default
 #'   `location = "location"`) to a column called e.g. `"mzml_file"`:
-#'   `msRunCols(location = "mzml_file")`. Parameters `location` and
-#'   `scan_polarity` have to be set to match the column names in `x` with the
-#'   respective information. See examples for more information.
+#'   `msRunCols(location = "mzml_file")`. Parameters `location` have to be set
+#'   to match the column names in `x` with the respective information. See
+#'   examples for more information.
 #'
 #' - `assayCols()`: function to define columns containing information on assays.
 #'   Parameter `assay` has to be adapted. Through `...` it is also possible
@@ -1321,7 +1330,7 @@ mtdSort <- function(x) {
 #' @param msRunCols. named `character` vector defining the columns in `x`
 #'     containing information on the MS runs (with names being the name of the
 #'     mzTab-M field and values the respective column name in `x`). Required
-#'     fields/parameters are `location` and `scan_polarity`. The `msRunCols()`
+#'     fields/parameters are `location`. The `msRunCols()`
 #'     function can be used to define this parameter. See examples below and
 #'     [mtdMsRun()] for more information.
 #'
@@ -1428,7 +1437,7 @@ mtdFromSampleData <- function(x,
     s <- do.call(mtdSample, as.list(xsample))
     if (!nrow(s)) xsample <- data.frame()
 
-    ## mtdMsRun: required columns are: `"location"` and `"scan_polarity"`
+    ## mtdMsRun: required columns are: `"location"`
     if (!any(names(msRunCols.) == "location") ||
         !any(colnames(x) == msRunCols.["location"]))
         stop("Column \"", msRunCols.["location"], "\" not found in 'x'. This ",
@@ -1436,13 +1445,6 @@ mtdFromSampleData <- function(x,
              "MS run (or \"null\" if there are no files). Please provide the ",
              "respective column name with ",
              "'msRunCols. = msRunCols(location = <column name>, ...)'.",
-             call. = FALSE)
-    if (!any(names(msRunCols.) == "scan_polarity") ||
-        !any(colnames(x) == msRunCols.["scan_polarity"]))
-        stop("Column \"", msRunCols.["scan_polarity"], "\" not found in 'x'. ",
-             "This column is mandatory and needs to provide the polarity of ",
-             "each MS run. Please provide the respective column name with ",
-             "'msRunCols. = msRunCols(scan_polarity = <column name>, ...)'.",
              call. = FALSE)
     msRunCols. <- msRunCols.[msRunCols. %in% colnames(x)]
     l <- as.list(x[, msRunCols., drop = FALSE])
