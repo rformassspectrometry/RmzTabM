@@ -1,8 +1,14 @@
-library(xcms)
-library(faahKO)
-xmse <- loadXcmsData()
+if (requireNamespace(c("xcms", "MsExperiment", "faahKO"), quietly = TRUE)) {
+    library(xcms)
+    library(faahKO)
+    xmse <- loadXcmsData()
+}
 
 test_that("RmzTabM,XcmsExperiment works", {
+    skip_if_not_installed("xcms")
+    skip_if_not_installed("MsExperiment")
+    skip_if_not_installed("faahKO")
+
     expect_error(MzTabM(xmse), "Parameter 'id'")
     msr <- msRunCols(location = "spectraOrigin")
     ac <- assayCols(assay = "spectraOrigin")
@@ -38,6 +44,10 @@ test_that("RmzTabM,XcmsExperiment works", {
 })
 
 test_that("smf,XcmsExperiment works", {
+    skip_if_not_installed("xcms")
+    skip_if_not_installed("MsExperiment")
+    skip_if_not_installed("faahKO")
+
     res <- smf(xmse, smfCols. = smfCols(exp_mass_to_charge = "mzmed"))
     expect_true(is.data.frame(res))
     expect_true(all(res$SME_ID_REFS == "null"))
@@ -54,6 +64,10 @@ test_that("smf,XcmsExperiment works", {
 })
 
 test_that(".smf_from_xcms works", {
+    skip_if_not_installed("xcms")
+    skip_if_not_installed("MsExperiment")
+    skip_if_not_installed("faahKO")
+
     expect_error(.smf_from_xcms(xmse), "\"exp_mass_to_charge\"")
     cols <- smfCols(exp_mass_to_charge = "mzmed")
     res <- .smf_from_xcms(xmse, smfCols. = cols)

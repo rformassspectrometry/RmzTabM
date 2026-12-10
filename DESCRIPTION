@@ -51,12 +51,12 @@ Imports:
     utils,
     BiocFileCache,
     cli,
-    xcms,
-    MsExperiment,
     jsonlite
 Suggests:
     testthat,
     faahKO,
+    xcms,
+    MsExperiment,
     alabaster.se,
     MsBackendMetaboLights,
     pkgdown,

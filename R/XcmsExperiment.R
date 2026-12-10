@@ -151,17 +151,16 @@
 #'
 #' @examples
 #'
-#' ## Load an example `XcmsExperiment`
-#' library(MsExperiment)
+#' if (requireNamespace(c("xcms", "MsExperiment", "faahKO"), quietly = TRUE)) {
 #' library(xcms)
-#' xmse <- loadXcmsData()
+#' xmse <- xcms::loadXcmsData()
 #' xmse
 #'
 #' ## Information on the features:
-#' featureDefinitions(xmse)
+#' xcms::featureDefinitions(xmse)
 #'
 #' ## Available information on samples/MS runs:
-#' sampleData(xmse)
+#' MsExperiment::sampleData(xmse)
 #'
 #' #############################################################################
 #' ## Create a `MzTabM` object with only metadata defined
@@ -204,7 +203,7 @@
 #' ## We need to specify which columns in the `XcmsExperiment`'s
 #' ## `featureDefinitions()` contain information characterizing the individual
 #' ## features.
-#' colnames(featureDefinitions(xmse))
+#' colnames(xcms::featureDefinitions(xmse))
 #'
 #' ## - *mzmed* defines the features *m/z* value and can be mapped to the SMF
 #' ##   field (column) *exp_mass_to_charge*.
@@ -213,7 +212,8 @@
 #' ## We will in addition add an optional field *feature_id* to report and add
 #' ## the IDs of the individual features from the `XcmsExperiment`:
 #' ## add a column `"feature_id"` to the `featureDefinitions()`
-#' featureDefinitions(xmse)$feature_id <- rownames(featureDefinitions(xmse))
+#' xcms::featureDefinitions(xmse)$feature_id <-
+#'     rownames(xcms::featureDefinitions(xmse))
 #'
 #' ## Define the mapping of SMF fields to `featureDefinitions()` columns:
 #' smf_cols <- smfCols(exp_mass_to_charge = "mzmed",
@@ -229,15 +229,10 @@
 #'     assayCols. = a_cols, groups = c("sample_group"), smfCols. = smf_cols)
 #' m
 #' head(smf(m))
+#' }
 NULL
 
 #' @rdname XcmsExperiment-mzTab-M
-#'
-#' @importFrom MsExperiment sampleData
-#'
-#' @importMethodsFrom xcms featureDefinitions
-#'
-#' @importMethodsFrom xcms featureValues
 #'
 #' @importFrom utils packageVersion
 setMethod("MzTabM", signature(mtd = "XcmsExperiment"),
@@ -247,6 +242,10 @@ setMethod("MzTabM", signature(mtd = "XcmsExperiment"),
                    group_description = character(), group_type = character(),
                    group_datatype = character(), group_unit = character(),
                    smfCols. = character(), ...) {
+            if (!requireNamespace("MsExperiment", quietly = TRUE))
+                stop("Required package 'MsExperiment' is missing. ",
+                    "Please install it and try again.", call. = FALSE)
+
             xcms_v <- paste0("[MS, MS:1001582, xcms, ",
                             packageVersion("xcms"), "]")
             m <- mtdSkeleton(
@@ -254,7 +253,7 @@ setMethod("MzTabM", signature(mtd = "XcmsExperiment"),
                 software = xcms_v
             )
             m <- rbind(m, mtdFromSampleData(
-                        as.data.frame(sampleData(mtd)),
+                        as.data.frame(MsExperiment::sampleData(mtd)),
                         sampleCols. = sampleCols.,
                         msRunCols. = msRunCols., assayCols. = assayCols.,
                         groups = groups, group_description = group_description,
@@ -283,22 +282,23 @@ setMethod("smf", signature(object = "XcmsExperiment"),
 #' @param smfCols. named `character` defining which `featureDefinitions()`
 #'     columns should be used to characterize each feature.
 #'
-#' @importMethodsFrom xcms featureDefinitions
-#'
-#' @importMethodsFrom xcms featureValues
-#'
 #' @noRd
 .smf_from_xcms <- function(x, smfCols. = smfCols()) {
+    if (!requireNamespace("xcms", quietly = TRUE))
+        stop("Required package 'xcms' is missing. ",
+            "Please install it and try again.", call. = FALSE)
+
     if (!any(names(smfCols.) %in% "exp_mass_to_charge") ||
-        !any(colnames(featureDefinitions(x)) %in% smfCols.["exp_mass_to_charge"]))
+        !any(colnames(xcms::featureDefinitions(x)) %in% smfCols.["exp_mass_to_charge"]))
         stop("Column \"", smfCols.["exp_mass_to_charge"], "\" not found in ",
              "the object's 'featureDefinitions()'. This column is mandatory. Please ",
              "provide the respective column name with ",
              "'smfCols. = smfCols(exp_mass_to_charge = <column name>, ...)'.",
              call. = FALSE)
-    smfCols. <- smfCols.[smfCols. %in% colnames(featureDefinitions(x))]
-    xcols <- featureDefinitions(x)[, smfCols., drop = FALSE]
+    smfCols. <- smfCols.[smfCols. %in% colnames(xcms::featureDefinitions(x))]
+    xcols <- xcms::featureDefinitions(x)[, smfCols., drop = FALSE]
     colnames(xcols) <- names(smfCols.)
-    do.call(smfCreate, c(list(x = as.matrix(featureValues(x, method = "sum"))),
-                         as.list(xcols)))
+    do.call(smfCreate,
+            c(list(x = as.matrix(xcms::featureValues(x, method = "sum"))),
+              as.list(xcols)))
 }

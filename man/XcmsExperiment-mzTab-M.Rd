@@ -168,17 +168,16 @@ fields. Same function of \link{SummarizedExperiment-mzTab-M}.
 
 \examples{
 
-## Load an example `XcmsExperiment`
-library(MsExperiment)
+if (requireNamespace(c("xcms", "MsExperiment", "faahKO"), quietly = TRUE)) {
 library(xcms)
-xmse <- loadXcmsData()
+xmse <- xcms::loadXcmsData()
 xmse
 
 ## Information on the features:
-featureDefinitions(xmse)
+xcms::featureDefinitions(xmse)
 
 ## Available information on samples/MS runs:
-sampleData(xmse)
+MsExperiment::sampleData(xmse)
 
 #############################################################################
 ## Create a `MzTabM` object with only metadata defined
@@ -221,7 +220,7 @@ head(mtd(m))
 ## We need to specify which columns in the `XcmsExperiment`'s
 ## `featureDefinitions()` contain information characterizing the individual
 ## features.
-colnames(featureDefinitions(xmse))
+colnames(xcms::featureDefinitions(xmse))
 
 ## - *mzmed* defines the features *m/z* value and can be mapped to the SMF
 ##   field (column) *exp_mass_to_charge*.
@@ -230,7 +229,8 @@ colnames(featureDefinitions(xmse))
 ## We will in addition add an optional field *feature_id* to report and add
 ## the IDs of the individual features from the `XcmsExperiment`:
 ## add a column `"feature_id"` to the `featureDefinitions()`
-featureDefinitions(xmse)$feature_id <- rownames(featureDefinitions(xmse))
+xcms::featureDefinitions(xmse)$feature_id <-
+    rownames(xcms::featureDefinitions(xmse))
 
 ## Define the mapping of SMF fields to `featureDefinitions()` columns:
 smf_cols <- smfCols(exp_mass_to_charge = "mzmed",
@@ -246,6 +246,7 @@ m <- MzTabM(xmse, id = "faahKO", sampleCols. = s_cols, msRunCols. = m_cols,
     assayCols. = a_cols, groups = c("sample_group"), smfCols. = smf_cols)
 m
 head(smf(m))
+}
 }
 \author{
 Johannes Rainer, Philippine Louail, Gabriele Tomè
