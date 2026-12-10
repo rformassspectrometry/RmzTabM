@@ -55,8 +55,6 @@ Imports:
 Suggests:
     testthat,
     faahKO,
-    xcms,
-    MsExperiment,
     alabaster.se,
     MsBackendMetaboLights,
     pkgdown,

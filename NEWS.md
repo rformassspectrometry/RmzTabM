@@ -5,7 +5,6 @@
 - Refactor `scan_polarity` field is not mandatory anymore in
   [mzTab-M documentation](https://hupo-psi.github.io/mzTab-M/mztabm/2.1/developers/specification.html#ms_run1-n-scan_polarity1-n)
 - Fix sample fields in MTD that required CV term value.
-- Support the conversion of `XcmsExperiment` object to `MzTabM` object.
 
 ## Changes in version 1.1.1
 
@@ -16,7 +15,7 @@
 ## Changes in version 0.99.4
 
 - Fix issue [#56](https://github.com/rformassspectrometry/RmzTabM/issues/56)
-due to new validator release [jmzTab-m/#233](https://github.com/lifs-tools/jmzTab-m/pull/233).
+  due to new validator release [jmzTab-m/#233](https://github.com/lifs-tools/jmzTab-m/pull/233).
 - Fix `.NAtonull()` when `character` columns have `NA`.
 
 ## Changes in version 0.99.3
