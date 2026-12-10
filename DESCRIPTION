@@ -54,9 +54,6 @@ Imports:
     jsonlite
 Suggests:
     testthat,
-    faahKO,
-    alabaster.se,
-    MsBackendMetaboLights,
     pkgdown,
     BiocStyle,
     knitr,
@@ -66,4 +63,4 @@ Suggests:
 VignetteBuilder: quarto
 biocViews: Infrastructure, MassSpectrometry, Metabolomics, Proteomics
 Roxygen: list(markdown = TRUE)
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
