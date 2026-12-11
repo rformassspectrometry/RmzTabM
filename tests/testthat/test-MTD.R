@@ -107,7 +107,7 @@ test_that("mtdMsRun works", {
                               "ms_run[2]-scan_polarity[1]"))
     expect_equal(res[, 2L], c("null",
                               "[MS, MS:1000130, positive scan, ]",
-                              "other",
+                              "file://other",
                               "[MS, MS:1000129, negative scan, ]"))
     ## instrument_ref
     res <- mtdMsRun(location = c("null", "other"),
@@ -123,7 +123,7 @@ test_that("mtdMsRun works", {
     expect_equal(res[, 2L], c("null",
                               "instrument[1]",
                               "[MS, MS:1000130, positive scan, ]",
-                              "other",
+                              "file://other",
                               "instrument[1]",
                               "[MS, MS:1000129, negative scan, ]"))
     ## format
@@ -143,7 +143,7 @@ test_that("mtdMsRun works", {
                               "[MS, MS:1000584, mzML file, ]",
                               "[MS, MS:1000530, mzML unique identifier, ]",
                               "[MS, MS:1000130, positive scan, ]",
-                              "other",
+                              "file://other",
                               "[MS, MS:1000584, mzML file, ]",
                               "[MS, MS:1000530, mzML unique identifier, ]",
                               "[MS, MS:1000129, negative scan, ]"))
@@ -165,7 +165,7 @@ test_that("mtdMsRun works", {
                               "[MS, MS:1000130, positive scan, ]",
                               "a",
                               "[MS, MS:1000569, SHA-1, ]",
-                              "other",
+                              "file://other",
                               "[MS, MS:1000129, negative scan, ]",
                               "b",
                               "[MS, MS:1000569, SHA-1, ]"))
@@ -183,7 +183,7 @@ test_that("mtdMsRun works", {
                               "ms_run[2]-scan_polarity[1]"))
     expect_equal(res[, 2L], c("null",
                               "[MS, MS:1000130, positive scan, ]",
-                              "other",
+                              "file://other",
                               "[MS, MS:1000133, CID, ]",
                               "[MS, MS:1000422, HCD, ]",
                               "[MS, MS:1000129, negative scan, ]"))
@@ -201,7 +201,7 @@ test_that("mtdMsRun works", {
                               "ms_run[2]-scan_polarity[1]"))
     expect_equal(res[, 2L], c("null",
                               "[MS, MS:1000130, positive scan, ]",
-                              "other",
+                              "file://other",
                               "[MS, MS:1000133, CID, ]",
                               "[MS, MS:1000422, HCD, ]",
                               "[MS, MS:1000130, positive scan, ]"))
@@ -218,7 +218,7 @@ test_that("mtdMsRun works", {
     expect_equal(res[, 2L], c("null",
         "[MS, MS:1000130, positive scan, ]",
         "[MS, MS:1000031, instrument model, [MS, MS:1000449, LTQ Orbitrap,]]",
-        "other",
+        "file://other",
         "[MS, MS:1000129, negative scan, ]",
         "[MS, MS:1000031, instrument model, [MS, MS:1000449, LTQ Orbitrap,]]"))
 
@@ -236,7 +236,7 @@ test_that("mtdMsRun works", {
         "[MS, MS:1000130, positive scan, ]",
         "[MS, MS:1000031, instrument model, [MS, MS:1000449, LTQ Orbitrap,]]",
         "[MS, MS:1000031, instrument model, [MS, MS:1000449, LTQ Orbitrap,]]",
-        "other",
+        "file://other",
         "[MS, MS:1000129, negative scan, ]"))
 
 })
@@ -1375,7 +1375,7 @@ test_that("mtdFromSampleData and mtdToSampleData works", {
     expect_equal(length(getMtdField(m, "study_variable_group\\[\\d\\]$")), 1L)
     expect_equal(length(getMtdField(m, "study_variable\\[\\d\\]$")), 1L)
     res <- getMtdField(m, "ms_run\\[\\d\\]-location")
-    expect_equal(unname(res), sd$fname)
+    expect_equal(unname(res), paste0("file://", sd$fname))
 
     ## mtdToSampleData: no samples
     sd_rec <- mtdToSampleData(m)

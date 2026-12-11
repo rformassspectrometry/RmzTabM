@@ -780,6 +780,11 @@ mtdMsRun <- function(location = character(),
         stop("ms_run: length of parameter 'fragment_method' has to match ",
              "length of 'location'", call. = FALSE)
     ## Build data
+    if (any(i <- (!startsWith("file://", location) &
+                  !grepl("^(https?|ftp)://", location, perl = TRUE) &
+                  !grepl("^null$", location, perl = TRUE)))) {
+        location[i] <- paste0("file://", location[i])
+    }
     res <- .ms_run_format(s, "location", location)
     if (l2 <- length(instrument_ref)) {
         if (l2 != l) instrument_ref <- rep(instrument_ref[1L], l)
