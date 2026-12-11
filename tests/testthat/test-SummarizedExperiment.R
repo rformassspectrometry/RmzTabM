@@ -49,7 +49,8 @@ test_that("makeSummarizedExperimentFromMzTabM works", {
     colData <- colData[order(colData$derived_spectra_data_file), ]
     colData_rec <- colData(se_rec)
     colData_rec <- colData_rec[order(colData_rec$location), ]
-    expect_equal(colData$derived_spectra_data_file, colData_rec$location)
+    expect_equal(paste0("file://", colData$derived_spectra_data_file),
+                colData_rec$location)
     expect_equal(.ms_scan_polarity(colData$polarity),
                 colData_rec$scan_polarity.1.)
 
@@ -89,7 +90,8 @@ test_that("makeSummarizedExperimentFromMzTabM works", {
     colData <- colData[order(colData$derived_spectra_data_file), ]
     colData_rec <- colData(se_rec)
     colData_rec <- colData_rec[order(colData_rec$location), ]
-    expect_equal(colData$derived_spectra_data_file, colData_rec$location)
+    expect_equal(paste0("file://", colData$derived_spectra_data_file),
+                colData_rec$location)
     expect_equal(.ms_scan_polarity(colData$polarity),
                 colData_rec$scan_polarity.1.)
     expect_equal(colData$sample_name, colData_rec$sample)
