@@ -81,13 +81,13 @@ m <- mtdFromSampleData(sdata, sampleCols = scols, msRunCols = mscols,
 ## used in the original sdata, but the content is identical.
 sdata2 <- mtdToSampleData(m)
 sdata2
-#>              id sample_ref ms_run_ref  assay            custom.1. location
-#> 1.mzML assay[1]  sample[1]  ms_run[1] 1.mzML [,,assay_info, run1]   1.mzML
-#> 2.mzML assay[2]  sample[2]  ms_run[2] 2.mzML [,,assay_info, run2]   2.mzML
-#> 3.mzML assay[3]  sample[3]  ms_run[3] 3.mzML [,,assay_info, run3]   3.mzML
-#> 4.mzML assay[4]  sample[1]  ms_run[4] 4.mzML [,,assay_info, run4]   4.mzML
-#> 5.mzML assay[5]  sample[4]  ms_run[5] 5.mzML [,,assay_info, run5]   5.mzML
-#> 6.mzML assay[6]  sample[5]  ms_run[6] 6.mzML [,,assay_info, run6]   6.mzML
+#>              id sample_ref ms_run_ref  assay            custom.1.      location
+#> 1.mzML assay[1]  sample[1]  ms_run[1] 1.mzML [,,assay_info, run1] file://1.mzML
+#> 2.mzML assay[2]  sample[2]  ms_run[2] 2.mzML [,,assay_info, run2] file://2.mzML
+#> 3.mzML assay[3]  sample[3]  ms_run[3] 3.mzML [,,assay_info, run3] file://3.mzML
+#> 4.mzML assay[4]  sample[1]  ms_run[4] 4.mzML [,,assay_info, run4] file://4.mzML
+#> 5.mzML assay[5]  sample[4]  ms_run[5] 5.mzML [,,assay_info, run5] file://5.mzML
+#> 6.mzML assay[6]  sample[5]  ms_run[6] 6.mzML [,,assay_info, run6] file://6.mzML
 #>                         scan_polarity.1. sample
 #> 1.mzML [MS, MS:1000130, positive scan, ]     QC
 #> 2.mzML [MS, MS:1000130, positive scan, ]     s1

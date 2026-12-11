@@ -103,66 +103,38 @@ x <- list("MTD" = mtd)
 filepath <- file.path(tempdir(), "example.mztab")
 
 result <- writeMzTabM(x, path = filepath)
-#> Warning: running command ''/github/home/.cache/R/BiocFileCache/489739d53cf4_jmztabm-validator-amd64-linux' -c '/tmp/RtmpwjZgym/example.mztab' 2>&1' had status 1 and error message 'Function not implemented'
-#> Warning: mzTab validation: 6 warning(s) found.
-#> Validation finished successfully: 10 message(s) found, including:
+#> Validation finished successfully: 4 message(s) found, including:
 #>  - Info(s): 3
-#>  - Warning(s): 6
+#>  - Warning(s): 0
 #>  - Error(s): 0
 #> 
 #> Validation messages:
 #>   level code line_no
-#> 1  Warn 1040       9
-#> 2  Warn 1040      13
-#> 3  Warn 1040      17
-#> 4  Warn 1040      21
-#> 5  Warn 1040      25
-#> 6  Warn 1040      29
-#> 7  Info 2057       5
-#> 8  Info 2057     113
-#> 9  Info 2057     114
+#> 1  Info 2057       5
+#> 2  Info 2057     113
+#> 3  Info 2057     114
 #>                                                                                                                                                         text
-#> 1                                                                                     "MTD\tms_run[1]-location" value "s1-t1.mzML" is not an absolute URI.\r
-#> 2                                                                                     "MTD\tms_run[2]-location" value "s1-t2.mzML" is not an absolute URI.\r
-#> 3                                                                                     "MTD\tms_run[3]-location" value "s2-t1.mzML" is not an absolute URI.\r
-#> 4                                                                                     "MTD\tms_run[4]-location" value "s2-t2.mzML" is not an absolute URI.\r
-#> 5                                                                                     "MTD\tms_run[5]-location" value "s3-t1.mzML" is not an absolute URI.\r
-#> 6                                                                                     "MTD\tms_run[6]-location" value "s3-t2.mzML" is not an absolute URI.\r
-#> 7 "quantification_method" is present but the profile "M" has no "small molecule summary (SML)/small molecule feature (SMF)" section that would require it.\r
-#> 8                 "small_molecule-quantification_unit" is present but the profile "M" has no "small molecule summary (SML)" section that would require it.\r
-#> 9         "small_molecule_feature-quantification_unit" is present but the profile "M" has no "small molecule feature (SMF)" section that would require it.\r
+#> 1 "quantification_method" is present but the profile "M" has no "small molecule summary (SML)/small molecule feature (SMF)" section that would require it.\r
+#> 2                 "small_molecule-quantification_unit" is present but the profile "M" has no "small molecule summary (SML)" section that would require it.\r
+#> 3         "small_molecule_feature-quantification_unit" is present but the profile "M" has no "small molecule feature (SMF)" section that would require it.\r
 
 ## Add comments
 comments <- c("Test comment")
 results <- writeMzTabM(x, path = filepath, comments = comments)
-#> Warning: running command ''/github/home/.cache/R/BiocFileCache/489739d53cf4_jmztabm-validator-amd64-linux' -c '/tmp/RtmpwjZgym/example.mztab' 2>&1' had status 1 and error message 'Function not implemented'
-#> Warning: mzTab validation: 6 warning(s) found.
-#> Validation finished successfully: 10 message(s) found, including:
+#> Validation finished successfully: 4 message(s) found, including:
 #>  - Info(s): 3
-#>  - Warning(s): 6
+#>  - Warning(s): 0
 #>  - Error(s): 0
 #> 
 #> Validation messages:
 #>   level code line_no
-#> 1  Warn 1040       9
-#> 2  Warn 1040      13
-#> 3  Warn 1040      17
-#> 4  Warn 1040      21
-#> 5  Warn 1040      25
-#> 6  Warn 1040      29
-#> 7  Info 2057       5
-#> 8  Info 2057     113
-#> 9  Info 2057     114
+#> 1  Info 2057       5
+#> 2  Info 2057     113
+#> 3  Info 2057     114
 #>                                                                                                                                                         text
-#> 1                                                                                     "MTD\tms_run[1]-location" value "s1-t1.mzML" is not an absolute URI.\r
-#> 2                                                                                     "MTD\tms_run[2]-location" value "s1-t2.mzML" is not an absolute URI.\r
-#> 3                                                                                     "MTD\tms_run[3]-location" value "s2-t1.mzML" is not an absolute URI.\r
-#> 4                                                                                     "MTD\tms_run[4]-location" value "s2-t2.mzML" is not an absolute URI.\r
-#> 5                                                                                     "MTD\tms_run[5]-location" value "s3-t1.mzML" is not an absolute URI.\r
-#> 6                                                                                     "MTD\tms_run[6]-location" value "s3-t2.mzML" is not an absolute URI.\r
-#> 7 "quantification_method" is present but the profile "M" has no "small molecule summary (SML)/small molecule feature (SMF)" section that would require it.\r
-#> 8                 "small_molecule-quantification_unit" is present but the profile "M" has no "small molecule summary (SML)" section that would require it.\r
-#> 9         "small_molecule_feature-quantification_unit" is present but the profile "M" has no "small molecule feature (SMF)" section that would require it.\r
+#> 1 "quantification_method" is present but the profile "M" has no "small molecule summary (SML)/small molecule feature (SMF)" section that would require it.\r
+#> 2                 "small_molecule-quantification_unit" is present but the profile "M" has no "small molecule summary (SML)" section that would require it.\r
+#> 3         "small_molecule_feature-quantification_unit" is present but the profile "M" has no "small molecule feature (SMF)" section that would require it.\r
 
 ## Run without the validate
 results <- writeMzTabM(x, path = filepath, validate = FALSE)

@@ -17,7 +17,7 @@ suggested to consult the mzTab-M documentation."><meta property="og:image" conte
 
     <a class="navbar-brand me-2" href="../index.html">RmzTabM</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -157,21 +157,21 @@ for a mzTab-M file.</p>
 <span class="r-in"><span><span class="co">## Build a very basic MTD ms_run section for two data files</span></span></span>
 <span class="r-in"><span><span class="va">fls</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"file:///path/to/file/a.mzML"</span>, <span class="st">"file:///path/to/file/b.mzML"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">mtdMsRun</span><span class="op">(</span>location <span class="op">=</span> <span class="va">fls</span>, scan_polarity <span class="op">=</span> <span class="st">"positive"</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                                   values                             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] "ms_run[1]-location"         "file:///path/to/file/a.mzML"      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2,] "ms_run[1]-scan_polarity[1]" "[MS, MS:1000130, positive scan, ]"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] "ms_run[2]-location"         "file:///path/to/file/b.mzML"      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [4,] "ms_run[2]-scan_polarity[1]" "[MS, MS:1000130, positive scan, ]"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                   values                              </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] "ms_run[1]-location"         "file://file:///path/to/file/a.mzML"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2,] "ms_run[1]-scan_polarity[1]" "[MS, MS:1000130, positive scan, ]" </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] "ms_run[2]-location"         "file://file:///path/to/file/b.mzML"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [4,] "ms_run[2]-scan_polarity[1]" "[MS, MS:1000130, positive scan, ]" </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Add also instrument reference information</span></span></span>
 <span class="r-in"><span><span class="fu">mtdMsRun</span><span class="op">(</span>location <span class="op">=</span> <span class="va">fls</span>, scan_polarity <span class="op">=</span> <span class="st">"positive"</span>, instrument_ref <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                                   values                             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] "ms_run[1]-location"         "file:///path/to/file/a.mzML"      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2,] "ms_run[1]-instrument_ref"   "instrument[1]"                    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] "ms_run[1]-scan_polarity[1]" "[MS, MS:1000130, positive scan, ]"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [4,] "ms_run[2]-location"         "file:///path/to/file/b.mzML"      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5,] "ms_run[2]-instrument_ref"   "instrument[1]"                    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [6,] "ms_run[2]-scan_polarity[1]" "[MS, MS:1000130, positive scan, ]"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                   values                              </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] "ms_run[1]-location"         "file://file:///path/to/file/a.mzML"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2,] "ms_run[1]-instrument_ref"   "instrument[1]"                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] "ms_run[1]-scan_polarity[1]" "[MS, MS:1000130, positive scan, ]" </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [4,] "ms_run[2]-location"         "file://file:///path/to/file/b.mzML"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5,] "ms_run[2]-instrument_ref"   "instrument[1]"                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [6,] "ms_run[2]-scan_polarity[1]" "[MS, MS:1000130, positive scan, ]" </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Finally, add a fragmentation method used for the second file - no</span></span></span>
 <span class="r-in"><span><span class="co">## fragmentation was used for the first file, thus `NULL` is specified.</span></span></span>
@@ -179,12 +179,12 @@ for a mzTab-M file.</p>
 <span class="r-in"><span><span class="co">## also multiple fragmentation methods per MS run.</span></span></span>
 <span class="r-in"><span><span class="fu">mtdMsRun</span><span class="op">(</span>location <span class="op">=</span> <span class="va">fls</span>, scan_polarity <span class="op">=</span> <span class="st">"positive"</span>,</span></span>
 <span class="r-in"><span>    fragmentation_method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="cn">NULL</span>, <span class="st">"[MS, MS:1000133, CID, ]"</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                                          values                             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] "ms_run[1]-location"                "file:///path/to/file/a.mzML"      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2,] "ms_run[1]-scan_polarity[1]"        "[MS, MS:1000130, positive scan, ]"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] "ms_run[2]-location"                "file:///path/to/file/b.mzML"      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [4,] "ms_run[2]-fragmentation_method[1]" "[MS, MS:1000133, CID, ]"          </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5,] "ms_run[2]-scan_polarity[1]"        "[MS, MS:1000130, positive scan, ]"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                          values                              </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] "ms_run[1]-location"                "file://file:///path/to/file/a.mzML"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2,] "ms_run[1]-scan_polarity[1]"        "[MS, MS:1000130, positive scan, ]" </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] "ms_run[2]-location"                "file://file:///path/to/file/b.mzML"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [4,] "ms_run[2]-fragmentation_method[1]" "[MS, MS:1000133, CID, ]"           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5,] "ms_run[2]-scan_polarity[1]"        "[MS, MS:1000130, positive scan, ]" </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

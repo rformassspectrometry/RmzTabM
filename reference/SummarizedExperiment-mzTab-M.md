@@ -473,9 +473,9 @@ library(SummarizedExperiment)
 #> The following object is masked from ‘package:MatrixGenerics’:
 #> 
 #>     rowMedians
-#> The following objects are masked from ‘package:matrixStats’:
+#> The following object is masked from ‘package:matrixStats’:
 #> 
-#>     anyMissing, rowMedians
+#>     rowMedians
 data(se)
 se
 #> class: SummarizedExperiment 
@@ -646,7 +646,7 @@ head(mtd(m))
 #> [1,] "2.1.0-M"                                                   
 #> [2,] "MTBLS8735"                                                 
 #> [3,] "M"                                                         
-#> [4,] "[,,RmzTabM,RmzTabM version 1.1.2]"                         
+#> [4,] "[,,RmzTabM,RmzTabM version 1.1.3]"                         
 #> [5,] "[MS, MS:1001834, LC-MS label-free quantitation analysis, ]"
 #> [6,] "POOL"                                                      
 

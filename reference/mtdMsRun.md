@@ -110,21 +110,21 @@ Johannes Rainer, Philippine Louail
 ## Build a very basic MTD ms_run section for two data files
 fls <- c("file:///path/to/file/a.mzML", "file:///path/to/file/b.mzML")
 mtdMsRun(location = fls, scan_polarity = "positive")
-#>                                   values                             
-#> [1,] "ms_run[1]-location"         "file:///path/to/file/a.mzML"      
-#> [2,] "ms_run[1]-scan_polarity[1]" "[MS, MS:1000130, positive scan, ]"
-#> [3,] "ms_run[2]-location"         "file:///path/to/file/b.mzML"      
-#> [4,] "ms_run[2]-scan_polarity[1]" "[MS, MS:1000130, positive scan, ]"
+#>                                   values                              
+#> [1,] "ms_run[1]-location"         "file://file:///path/to/file/a.mzML"
+#> [2,] "ms_run[1]-scan_polarity[1]" "[MS, MS:1000130, positive scan, ]" 
+#> [3,] "ms_run[2]-location"         "file://file:///path/to/file/b.mzML"
+#> [4,] "ms_run[2]-scan_polarity[1]" "[MS, MS:1000130, positive scan, ]" 
 
 ## Add also instrument reference information
 mtdMsRun(location = fls, scan_polarity = "positive", instrument_ref = 1)
-#>                                   values                             
-#> [1,] "ms_run[1]-location"         "file:///path/to/file/a.mzML"      
-#> [2,] "ms_run[1]-instrument_ref"   "instrument[1]"                    
-#> [3,] "ms_run[1]-scan_polarity[1]" "[MS, MS:1000130, positive scan, ]"
-#> [4,] "ms_run[2]-location"         "file:///path/to/file/b.mzML"      
-#> [5,] "ms_run[2]-instrument_ref"   "instrument[1]"                    
-#> [6,] "ms_run[2]-scan_polarity[1]" "[MS, MS:1000130, positive scan, ]"
+#>                                   values                              
+#> [1,] "ms_run[1]-location"         "file://file:///path/to/file/a.mzML"
+#> [2,] "ms_run[1]-instrument_ref"   "instrument[1]"                     
+#> [3,] "ms_run[1]-scan_polarity[1]" "[MS, MS:1000130, positive scan, ]" 
+#> [4,] "ms_run[2]-location"         "file://file:///path/to/file/b.mzML"
+#> [5,] "ms_run[2]-instrument_ref"   "instrument[1]"                     
+#> [6,] "ms_run[2]-scan_polarity[1]" "[MS, MS:1000130, positive scan, ]" 
 
 ## Finally, add a fragmentation method used for the second file - no
 ## fragmentation was used for the first file, thus `NULL` is specified.
@@ -132,10 +132,10 @@ mtdMsRun(location = fls, scan_polarity = "positive", instrument_ref = 1)
 ## also multiple fragmentation methods per MS run.
 mtdMsRun(location = fls, scan_polarity = "positive",
     fragmentation_method = list(NULL, "[MS, MS:1000133, CID, ]"))
-#>                                          values                             
-#> [1,] "ms_run[1]-location"                "file:///path/to/file/a.mzML"      
-#> [2,] "ms_run[1]-scan_polarity[1]"        "[MS, MS:1000130, positive scan, ]"
-#> [3,] "ms_run[2]-location"                "file:///path/to/file/b.mzML"      
-#> [4,] "ms_run[2]-fragmentation_method[1]" "[MS, MS:1000133, CID, ]"          
-#> [5,] "ms_run[2]-scan_polarity[1]"        "[MS, MS:1000130, positive scan, ]"
+#>                                          values                              
+#> [1,] "ms_run[1]-location"                "file://file:///path/to/file/a.mzML"
+#> [2,] "ms_run[1]-scan_polarity[1]"        "[MS, MS:1000130, positive scan, ]" 
+#> [3,] "ms_run[2]-location"                "file://file:///path/to/file/b.mzML"
+#> [4,] "ms_run[2]-fragmentation_method[1]" "[MS, MS:1000133, CID, ]"           
+#> [5,] "ms_run[2]-scan_polarity[1]"        "[MS, MS:1000130, positive scan, ]" 
 ```
