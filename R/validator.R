@@ -203,10 +203,12 @@ mzTabMValidator_download <- function(tag = "dev-latest", force = FALSE) {
     if(force || !nrow(cached)){
         ## Remote metadata (size + sha256) for the requested release
         if (force || is.na(expired_cached_release) ||
-                expired_cached_release > 1)
+                expired_cached_release > 1) {
+            if (!is.na(expired_cached_release))
+                bfcremove(bfc, cached_release$rid[1])
             path_rel <- bfcrpath(bfc, rnames = rname_releases,
                                 fpath = fpath_releases, exact = TRUE)
-        else
+        } else
             path_rel <- bfcpath(bfc, cached_release$rid[1])
 
         rel <- fromJSON(path_rel)
