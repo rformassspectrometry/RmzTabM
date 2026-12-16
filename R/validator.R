@@ -188,14 +188,28 @@ mzTabMValidator_download <- function(tag = "dev-latest", force = FALSE) {
                     Windows = "jmztabm-validator-amd64-windows.exe",
                     stop("Unsupported platform: ", sys))
 
-    rname <- paste(tag, asset, sep = "_")
     bfc <- BiocFileCache()
+    rname_releases <- paste0("jmzTab-m-releases-", tag)
+    fpath_releases <- paste0(
+        "https://api.github.com/repos/lifs-tools/jmzTab-m/releases/tags/", tag)
+    cached_release <- bfcquery(bfc, rname_releases, exact = TRUE)
+    expired_cached_release <- difftime(Sys.time(),
+                        as.POSIXct(cached_release$create_time[1], tz = "UTC"),
+                        units = "days")
+
+    rname <- paste(tag, asset, sep = "_")
     cached <- bfcquery(bfc, rname, exact = TRUE)
 
-    if(force | !nrow(cached)){
+    if(force || !nrow(cached)){
         ## Remote metadata (size + sha256) for the requested release
-        rel <- fromJSON(paste0(
-        "https://api.github.com/repos/lifs-tools/jmzTab-m/releases/tags/", tag))
+        if (force || is.na(expired_cached_release) ||
+                expired_cached_release > 1)
+            path_rel <- bfcrpath(bfc, rnames = rname_releases,
+                                fpath = fpath_releases, exact = TRUE)
+        else
+            path_rel <- bfcpath(bfc, cached_release$rid[1])
+
+        rel <- fromJSON(path_rel)
         a <- rel$assets[rel$assets$name == asset, ]
         if (!nrow(a))
             stop("Asset '", asset, "' not found in release '", tag, "'")
