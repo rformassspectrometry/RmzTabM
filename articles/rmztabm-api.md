@@ -412,7 +412,7 @@ metadata section are:
 | mzTab-version | 2.1.0-M |
 | mzTab-ID | MTBLS8735 |
 | mzTab-profile | M+F |
-| software\[1\] | \[,,RmzTabM,RmzTabM version 1.1.3\] |
+| software\[1\] | \[,,RmzTabM,RmzTabM version 1.1.4\] |
 | quantification_method | \[MS, MS:1001834, LC-MS label-free quantitation analysis, \] |
 | sample\[1\] | POOL |
 
@@ -490,7 +490,7 @@ Also, we add *xcms* as software to the `MzTabM`:
 [`getMtdField`](https://rformassspectrometry.github.io/RmzTabM/reference/setMtdField.md)`(``mzt``, ``"software"``)`
 
                             software[1]                         software[2]
-    "[,,RmzTabM,RmzTabM version 1.1.3]"    "[MS, MS:1001582, xcms, 4.10.0]" 
+    "[,,RmzTabM,RmzTabM version 1.1.4]"    "[MS, MS:1001582, xcms, 4.10.0]" 
 
 Also, we need to add instrument information to the `MzTabM` object.
 
@@ -1564,7 +1564,7 @@ General utility functions include:
 \
 [`sessionInfo`](https://rdrr.io/r/utils/sessionInfo.html)`(``)`
 
-    R Under development (unstable) (2026-12-03 r91024)
+    R Under development (unstable) (2026-12-10 r91052)
     Platform: x86_64-pc-linux-gnu
     Running under: Ubuntu 26.04.1 LTS
 
@@ -1593,20 +1593,20 @@ General utility functions include:
      [5] Seqinfo_1.5.0               IRanges_2.49.0
      [7] S4Vectors_0.53.1            BiocGenerics_0.61.1
      [9] generics_0.1.4              MatrixGenerics_1.27.0
-    [11] matrixStats_1.5.0           RmzTabM_1.1.3
+    [11] matrixStats_1.6.0           RmzTabM_1.1.4
 
     loaded via a namespace (and not attached):
      [1] SparseArray_1.15.0  RSQLite_3.54.1      lattice_0.23-1
      [4] digest_0.6.39       magrittr_2.0.5      evaluate_1.0.5
      [7] grid_4.7.0          fastmap_1.2.0       blob_1.3.0
-    [10] jsonlite_2.0.0      Matrix_1.7-7        DBI_1.4.0
-    [13] purrr_1.2.2         httr2_1.3.0         abind_1.4-8
+    [10] jsonlite_2.0.0      Matrix_1.7-8        DBI_1.4.0
+    [13] purrr_1.3.0         httr2_1.3.0         abind_1.4-8
     [16] cli_3.6.6           rlang_1.3.0         XVector_0.55.0
-    [19] dbplyr_2.6.0        bit64_4.8.6         withr_3.0.3
+    [19] dbplyr_2.6.1        bit64_4.8.6         withr_3.0.3
     [22] cachem_1.1.0        DelayedArray_0.41.0 yaml_2.3.12
-    [25] otel_0.3.0          S4Arrays_1.15.0     tools_4.7.0
+    [25] otel_0.3.0          S4Arrays_1.15.3     tools_4.7.0
     [28] memoise_2.0.1       dplyr_1.2.1         filelock_1.0.3
-    [31] curl_8.2.0          vctrs_0.7.4         R6_2.6.1
+    [31] curl_8.3.0          vctrs_0.7.4         R6_2.6.1
     [34] BiocFileCache_3.5.0 lifecycle_1.0.5     bit_4.6.0
     [37] pkgconfig_2.0.3     pillar_1.11.1       Rcpp_1.1.2
     [40] data.table_1.18.6.1 glue_1.8.1          xfun_0.63

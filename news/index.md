@@ -2,6 +2,10 @@
 
 ## RmzTabM version 1.1
 
+### Changes in version 1.1.4
+
+- Update tests to pass failing GHA.
+
 ### Changes in version 1.1.3
 
 - Format `ms_run-location` as URI aligning with the

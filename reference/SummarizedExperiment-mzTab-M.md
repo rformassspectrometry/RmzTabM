@@ -646,7 +646,7 @@ head(mtd(m))
 #> [1,] "2.1.0-M"                                                   
 #> [2,] "MTBLS8735"                                                 
 #> [3,] "M"                                                         
-#> [4,] "[,,RmzTabM,RmzTabM version 1.1.3]"                         
+#> [4,] "[,,RmzTabM,RmzTabM version 1.1.4]"                         
 #> [5,] "[MS, MS:1001834, LC-MS label-free quantitation analysis, ]"
 #> [6,] "POOL"                                                      
 
