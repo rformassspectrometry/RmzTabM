@@ -230,7 +230,7 @@ SMH	SML_ID	SMF_ID_REFS	database_identifier	chemical_formula	smiles	inchi	chemica
 SML	1	1	lda2:LPS 11:1	C17H32NO9P	null	null	LPS 11:1	null	425.181468792	[M-H]-	3	[MS, MS:1002890, fragmentation score, ]	null	32605.1391601563	null	null	null	null	null	null	null	null	null	null	null	null	null	null	32605.1391601563	0	0	NaN	NaN	NaN	LPS 11:1	LPS 11:1_38.45
 
 SFH	SMF_ID	SME_ID_REFS	SME_ID_REF_ambiguity_code	adduct_ion	isotopomer	exp_mass_to_charge	charge	retention_time_in_seconds	retention_time_in_seconds_start	retention_time_in_seconds_end	abundance_assay[1]	abundance_assay[2]	abundance_assay[3]	abundance_assay[4]	abundance_assay[5]	abundance_assay[6]	abundance_assay[7]	abundance_assay[8]	abundance_assay[9]	abundance_assay[10]	abundance_assay[11]	abundance_assay[12]	abundance_assay[13]	abundance_assay[14]	abundance_assay[15]
-SMF	1	null	null	[M-H]-	null	424.177185058594	-1	2306.94995117188	2285.84008789063	2339.75	32605.138671875	null	null	null	null	null	null	null	null	null	null	null	null	null	null
+SMF	1	null	null	[M-H]-	null	424.177185058594	0	2306.94995117188	2285.84008789063	2339.75	32605.138671875	null	null	null	null	null	null	null	null	null	null	null	null	null	null
 
 SEH	SME_ID	evidence_input_id	database_identifier	chemical_formula	smiles	inchi	chemical_name	uri	derivatized_form	adduct_ion	exp_mass_to_charge	charge	theoretical_mass_to_charge	spectra_ref	identification_method	ms_level	id_confidence_measure[1]	rank	opt_global_lipid_species	opt_global_lipid_lda_species
-SME	1	1	lda2:P-PE 34:1	C39H75NO7P	null	null	P-PE 34:1	null	null	[M-H]-	700.527709960938	-1	700.528116037	ms_run[1]:scan=7661	[, , LipidDataAnalyzer, 2.11.1]	[MS, MS:1000511, ms level, 2]	null	1	P-PE 34:1	P-PE 34:1_28.05
+SME	1	1	lda2:P-PE 34:1	C39H75NO7P	null	null	P-PE 34:1	null	null	[M-H]-	700.527709960938	0	700.528116037	ms_run[1]:scan=7661	[, , LipidDataAnalyzer, 2.11.1]	[MS, MS:1000511, ms level, 2]	null	1	P-PE 34:1	P-PE 34:1_28.05

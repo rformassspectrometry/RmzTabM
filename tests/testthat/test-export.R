@@ -291,7 +291,9 @@ test_that("writeMzTabM works", {
     x <- MzTabM(mtd = mtd_block, smf = SMF_block)
     expect_no_error(writeMzTabM(x, path = f))
     ## Test save MTD+SMF+SME in a pregenerated file
-    x <- MzTabM(mtd = mtd_block, smf = SMF_block, sme = SME_block)
+    SMF_block_SME <- SMF_block
+    SMF_block_SME$SME_ID_REFS <- 1
+    x <- MzTabM(mtd = mtd_block, smf = SMF_block_SME, sme = SME_block)
     expect_no_error(writeMzTabM(x, path = f))
 
     ## Test comments
