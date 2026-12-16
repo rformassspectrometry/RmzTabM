@@ -1,5 +1,9 @@
 # RmzTabM version 1.0
 
+## Changes in version 1.0.4
+
+- Fix and update validator and test files.
+
 ## Changes in version 1.0.3
 
 - Format `ms_run-location` as URI aligning with the
